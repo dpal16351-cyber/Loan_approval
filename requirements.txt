@@ -6,3 +6,4 @@ xgboost-cpu==3.4.1
 joblib==1.5.3
 pydantic==2.13.4
 numpy==2.3.5
+httpx==0.28.1
