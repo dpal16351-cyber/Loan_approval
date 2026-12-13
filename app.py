@@ -2,9 +2,10 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 import pandas as pd
 import joblib
-import os
+from pathlib import Path
+from typing import Literal
 
-MODEL_PATH = "loan_approval_xgboost.pkl"
+MODEL_PATH = Path(__file__).with_name("loan_approval_xgboost.pkl")
 
 app = FastAPI(
     title="Loan Approval Prediction API",
@@ -16,17 +17,17 @@ model = joblib.load(MODEL_PATH)
 
 
 class Applicant(BaseModel):
-    no_of_dependents: int = Field(..., ge=0)
-    education: str
-    self_employed: str
-    income_annum: int = Field(..., ge=0)
-    loan_amount: int = Field(..., ge=0)
-    loan_term: int = Field(..., ge=0)
-    cibil_score: int = Field(..., ge=0, le=900)
-    residential_assets_value: int = Field(..., ge=0)
-    commercial_assets_value: int = Field(..., ge=0)
-    luxury_assets_value: int = Field(..., ge=0)
-    bank_asset_value: int = Field(..., ge=0)
+    no_of_dependents: int = Field(..., ge=0, le=10**15)
+    education: Literal["Graduate", "Not Graduate"]
+    self_employed: Literal["Yes", "No"]
+    income_annum: int = Field(..., ge=0, le=10**15)
+    loan_amount: int = Field(..., ge=0, le=10**15)
+    loan_term: int = Field(..., gt=0, le=100)
+    cibil_score: int = Field(..., ge=300, le=900)
+    residential_assets_value: int = Field(..., ge=0, le=10**15)
+    commercial_assets_value: int = Field(..., ge=0, le=10**15)
+    luxury_assets_value: int = Field(..., ge=0, le=10**15)
+    bank_asset_value: int = Field(..., ge=0, le=10**15)
 
 
 @app.get("/")
