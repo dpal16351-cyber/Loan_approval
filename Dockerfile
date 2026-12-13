@@ -1,4 +1,6 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
