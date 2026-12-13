@@ -30,7 +30,16 @@ class Applicant(BaseModel):
     bank_asset_value: int = Field(..., ge=0, le=10**15)
 
 
-@app.get("/")
+from fastapi.responses import FileResponse
+
+
+@app.head("/", include_in_schema=False)
+@app.get("/", include_in_schema=False)
+def frontend():
+    return FileResponse(Path(__file__).with_name("index.html"))
+
+
+@app.get("/api")
 def root():
     return {
         "message": "Loan Approval Prediction API is running",
