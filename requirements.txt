@@ -1,7 +1,8 @@
-fastapi
-uvicorn[standard]
-pandas
-scikit-learn
-xgboost
-joblib
-pydantic
+fastapi==0.141.1
+uvicorn==0.52.1
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost-cpu==3.4.1
+joblib==1.5.3
+pydantic==2.13.4
+numpy==2.3.5
