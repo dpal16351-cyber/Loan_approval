@@ -47,7 +47,7 @@ output{position:absolute;bottom:9%;left:0;width:100%;font-size:36px;font-weight:
 #result{text-align:center;font-size:21px;font-weight:700}
 #hint{text-align:center;margin-top:5px}
 #error{color:#ae3022}
-@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:26px 0}form,aside{padding:20px}nav{height:62px}.fields{gap:14px}aside{position:static}.row button{font-size:14px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:26px 0}form,aside{padding:20px}nav{height:62px}.fields{gap:14px}aside{position:relative;top:auto}.row button{font-size:14px}}
 @media(max-width:480px){.fields{grid-template-columns:1fr}h2{font-size:18px}.actions{gap:14px}}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 85% 10%,#e0f5f4,transparent 38%),linear-gradient(135deg,#efefff,#fafbff 60%);min-height:100vh}
 nav a,#sample{background:#efedff;color:#4934be;border-radius:10px;padding:9px 14px;font-size:13px}
@@ -68,7 +68,7 @@ input::placeholder{color:#748098;font-weight:400}
 #score{background:#eeebff;border:0;font-weight:800}
 .primary{background:linear-gradient(110deg,#4933ce,#7352ee);box-shadow:0 6px 16px #6046ce30}
 aside{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 100% 0,#464092,transparent 55%),linear-gradient(145deg,#18234d,#101837);box-shadow:0 18px 40px #14275a24}
-aside:before{content:"";position:absolute;inset:0 0 50%;background:radial-gradient(#ffffff24 1px,transparent 1px) 0 0/16px 16px;mask-image:linear-gradient(200deg,#000,transparent 75%);z-index:-1}
+aside:before{pointer-events:none;content:"";position:absolute;inset:0 0 50%;background:radial-gradient(#ffffff24 1px,transparent 1px) 0 0/16px 16px;mask-image:linear-gradient(200deg,#000,transparent 75%);z-index:-1}
 aside h2{text-align:center;font-size:17px;font-weight:600}
 aside b,output{font-variant-numeric:tabular-nums}
 aside b{overflow-wrap:anywhere}
@@ -84,9 +84,10 @@ aside b{overflow-wrap:anywhere}
 <div class="layout">
 <form autocomplete="off">
 <div class="row"><h2>Loan details</h2><button type="button" id="sample">Load sample</button></div>
+<small style="color:#606e86">Enter whole numbers without commas. Fill all fields or load a sample.</small>
 <div class="fields">
-<label>Annual income (₹)<input name="income_annum" placeholder="50,00,000"></label>
-<label>Loan amount (₹)<input name="loan_amount" placeholder="1,20,00,000"></label>
+<label>Annual income (₹)<input name="income_annum" placeholder="5000000"></label>
+<label>Loan amount (₹)<input name="loan_amount" placeholder="12000000"></label>
 <label>Loan term (years)<input name="loan_term" placeholder="10" min="1" max="100"></label>
 <label>Dependents<input name="no_of_dependents" placeholder="2" max="100"></label>
 </div>
@@ -149,6 +150,12 @@ function refresh(){
  $('#result').textContent='Awaiting prediction'
  $('#hint').textContent='Select Predict approval to calculate a score.'
 }
+form.addEventListener('invalid',e=>{
+ if($('#error').textContent)return
+ const field=e.target
+ const label=field.labels[0].textContent.trim()
+ $('#error').textContent=label+' — '+field.validationMessage
+},true)
 form.oninput=e=>{
  if(e.target===$('#slider'))$('#score').value=e.target.value
  else if(e.target===$('#score'))$('#slider').value=e.target.value
@@ -182,7 +189,7 @@ form.onsubmit=async e=>{
   arc.setAttribute('stroke',prediction==='Approved'?'#68e3cb':'#ffb895')
   $('#result').textContent='Model prediction · '+prediction
   $('#hint').textContent='Change any field to try another scenario.'
-  $('aside').scrollIntoView({block:'nearest',behavior:'smooth'})
+  $('aside').scrollIntoView({block:'start',behavior:'smooth'})
  }catch(err){
   if(request===controller)$('#error').textContent='Prediction unavailable. Check your entries and try again.'
  }finally{
