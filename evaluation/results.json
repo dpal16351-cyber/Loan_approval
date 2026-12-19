@@ -1,0 +1,53 @@
+{
+  "dataset_sha256": "4b5cd093d178378f4cfa8c107adb6e599b88be9d8a3b51f3b99c0d5914154e54",
+  "positive_class": "Approved",
+  "seed": 42,
+  "split": "first of five shuffled stratified group folds; 11 input features define a group",
+  "raw_rows": 4269,
+  "unique_labeled_rows": 4269,
+  "unique_feature_groups": 4269,
+  "train_rows": 3415,
+  "test_rows": 854,
+  "test_approved": 531,
+  "test_rejected": 323,
+  "reference_xgboost": {
+    "accuracy": 0.9754098360655737,
+    "f1_approved": 0.980355472404116,
+    "precision_approved": 0.9739776951672863,
+    "recall_approved": 0.9868173258003766,
+    "confusion_matrix_rejected_approved": [
+      [
+        309,
+        14
+      ],
+      [
+        7,
+        524
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "accuracy": 0.6217798594847775,
+    "f1_approved": 0.7667870036101083,
+    "precision_approved": 0.6217798594847775,
+    "recall_approved": 1,
+    "confusion_matrix_rejected_approved": [
+      [
+        0,
+        323
+      ],
+      [
+        0,
+        531
+      ]
+    ]
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.1"
+  }
+}

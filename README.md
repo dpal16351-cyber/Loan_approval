@@ -16,6 +16,29 @@ Use fictional data only. This educational demo sends form values to the predicti
 - FastAPI validates 11 fields with Pydantic. The saved scikit-learn pipeline handles preprocessing and XGBoost inference.
 - Docker packages the application for Render. The free instance may take time to wake up after inactivity.
 
+## Offline reference benchmark
+
+**This is not an evaluation of the deployed `loan_approval_xgboost.pkl`.** The repository has no verified training manifest or test split for that artifact. The demo still uses the existing model; the benchmark trains its own XGBoost classifier and does not load or write any deployed-model files.
+
+Source: [Archit Sharma's Loan Approval Prediction Dataset on Kaggle](https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset). The raw CSV is not redistributed here. The evaluator checks the CSV's SHA-256 against the snapshot used for this result.
+
+| Measurement | Offline reference model | Majority baseline |
+| --- | ---: | ---: |
+| F1 (Approved) | 0.9804 | 0.7668 |
+| Precision (Approved) | 0.9740 | 0.6218 |
+| Recall (Approved) | 0.9868 | 1.0000 |
+
+Protocol: 3,415 training records and 854 held-out records (531 Approved, 323 Rejected); first split from five shuffled stratified group folds (seed 42). Dropped `loan_id` and grouped exact matches on the 11 model inputs so identical inputs could not cross the split. The encoder and classifier were fitted only on the training partition. The holdout was not used to tune the model.
+
+```bash
+python -m venv .venv
+# Activate .venv, then run:
+python -m pip install -r evaluation/requirements.txt
+python evaluation/evaluate.py /path/to/loan_approval_dataset.csv
+```
+
+See [the recorded results](evaluation/results.json) for the confusion matrix and package versions. This one-dataset educational comparison does not measure performance of the live model or validate real lending decisions.
+
 ## Run locally
 
 Use Python 3.12 on Linux with libgomp1 installed. Load only trusted model files.

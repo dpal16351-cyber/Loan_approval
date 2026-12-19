@@ -76,6 +76,7 @@ aside b{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){#arc{transition:stroke-dasharray .55s ease-out}button{transition:transform .2s}button:hover{transform:translateY(-2px)}}
 @media(max-width:900px){.intro svg{display:none}}
 @media(max-width:480px){form h2{font-size:16px;gap:6px}#sample{padding:8px;font-size:12px}main{padding-top:24px}.intro p{font-size:14px}aside{padding:24px 18px}.brand{font-size:20px}}
+.evaluation{background:white;border:1px solid #e2e6ef;border-radius:22px;margin-top:24px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 30px #19275808}.evaluation p{margin:8px 0 12px;max-width:72ch}.evaluation a{text-decoration:underline;text-underline-offset:3px;display:inline-block}
 </style>
 <header><nav><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846dc"/><g stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="16" cy="16" r="9"/><path d="M23 23l6 6M12 18l3-4 3 2 3-4"/></g></svg>LoanLens</div><a href="/docs">API docs ↗</a></nav></header>
 <main>
@@ -123,7 +124,14 @@ aside b{overflow-wrap:anywhere}
 <div class="row"><span>CIBIL score</span><b id="credit">750</b></div>
 <hr><small>Educational demo only. The percentage is a model estimate. Only a lender can approve a loan.</small>
 </aside>
-</div><footer>LoanLens by Dipanshu Pal<a href="https://github.com/dpal16351-cyber/Loan_approval">View on GitHub ↗</a></footer>
+</div><section class="evaluation" id="evaluation" aria-labelledby="evaluation-title">
+  <span class="eyebrow">Offline reference benchmark</span>
+  <h2 id="evaluation-title">How a separate model performed</h2>
+  <p><strong>F1 score: 0.9804</strong> for the Approved class on <strong>854 held-out records</strong> from a public dataset. An always-approve baseline scored 0.7668.</p>
+  <p>This score is for a separately trained XGBoost reference model, <strong>not the model behind this demo</strong>. It does not establish suitability for real lending decisions.</p>
+  <a href="https://github.com/dpal16351-cyber/Loan_approval#offline-reference-benchmark">See the dataset, test method and code ↗</a>
+</section>
+<footer>LoanLens by Dipanshu Pal<a href="https://github.com/dpal16351-cyber/Loan_approval">View on GitHub ↗</a></footer>
 </main>
 <script>
 const $=s=>document.querySelector(s),form=$('form'),fields=form.elements,submit=$('.primary')
